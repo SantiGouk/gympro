@@ -276,6 +276,7 @@ try {
                             <th>Precio</th>
                             <th>Descripción</th>
                             <th>Estado</th>
+                            <th>Acciones</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -293,11 +294,16 @@ try {
                                             <span class="badge badge-inactivo">Inactivo</span>
                                         <?php endif; ?>
                                     </td>
+                                    <td>
+                                        <a href="editar_plan.php?id=<?php echo (int)$plan['id_plan']; ?>" class="btn" style="background-color: #ffc107; color: #000; font-weight: bold; text-decoration: none; padding: 6px 12px; border-radius: 6px; display: inline-block;">
+                                            Editar
+                                        </a>
+                                    </td>
                                 </tr>
                             <?php endforeach; ?>
                         <?php else: ?>
                             <tr>
-                                <td colspan="5" style="text-align: center; color: var(--text-secondary); padding: 20px;">
+                                <td colspan="6" style="text-align: center; color: var(--text-secondary); padding: 20px;">
                                     No hay planes registrados aún.
                                 </td>
                             </tr>
