@@ -216,7 +216,7 @@ $fecha_venc_defecto = date('Y-m-d', strtotime('+30 days'));
         </div>
 
         <div class="buttons-group">
-            <a href="index.php" class="btn-cancelar">Volver</a>
+            <a href="pagos.php" class="btn-cancelar">Volver</a>
             <button type="submit">Confirmar Pago</button>
         </div>
     </form>

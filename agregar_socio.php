@@ -247,27 +247,26 @@
                 <label class="form-label">TELÉFONO: <span style="color: #ff4d4d;">*</span></label>
                 <input type="text" name="telefono" class="form-control" placeholder="Ej: 351xxxxxxx">
             </div>
+
+            <div class="form-group full-width" style="grid-column: 1 / -1;">
+                <label for="email" class="form-label">Email:</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="juan.perez@email.com">
+            </div>
+
+            <div class="form-group full-width" style="grid-column: 1 / -1;">
+                <label for="direccion" class="form-label">Dirección:</label>
+                <input type="text" id="direccion" name="direccion" class="form-control" placeholder="Calle Falsa 123">
+            </div>
+
+            <div class="form-group full-width" style="grid-column: 1 / -1;">
+                <label for="localidad" class="form-label">Localidad:</label>
+                <input type="text" id="localidad" name="localidad" class="form-control" placeholder="Bell Ville">
+            </div>
         </div>
-            <div class="form-group full-width">
-                <label for="email">Email:</label>
-                <input type="email" id="email" name="email" placeholder="juan.perez@email.com">
-            </div>
-
-            <div class="form-group full-width">
-                <label for="direccion">Dirección:</label>
-                <input type="text" id="direccion" name="direccion" placeholder="Calle Falsa 123">
-            </div>
-
-            <div class="form-group full-width">
-                <label for="localidad">Localidad:</label>
-                <input type="text" id="localidad" name="localidad" placeholder="Bell Ville">
-            </div>
+        <div style="margin-top: 24px !important; display: flex; flex-direction: row; justify-content: flex-start; align-items: center; gap: 12px;">
+            <a href="socios.php" class="btn-cancelar" style="margin: 0; height: 46px; display: inline-flex; align-items: center; justify-content: center; padding: 0 24px;">Volver</a>
+            <button type="submit" class="btn-guardar" style="margin: 0; height: 46px; display: inline-flex; align-items: center; justify-content: center; padding: 0 28px; width: auto;">Guardar Socio</button>
         </div>
-
-        <div class="buttons-group">
-    <a href="index.php" class="btn-cancelar">Volver</a>
-    <button type="submit" class="btn-guardar">Guardar Socio</button>
-</div>
     </form>
 </div>
 

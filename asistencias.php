@@ -95,6 +95,77 @@ try {
             background-color: #00cc6a;
         }
     </style>
+<!-- Tom Select CSS (buscador dentro de un select) -->
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.bootstrap5.min.css" rel="stylesheet">
+    <style>
+        .ts-wrapper.form-control-custom {
+            padding: 0 !important;
+            border: none !important;
+            background: transparent !important;
+        }
+        .ts-wrapper .ts-control,
+        .ts-wrapper.single .ts-control {
+            background-color: #1a1d20 !important;
+            color: #ffffff !important;
+            border: 1px solid #495057 !important;
+            border-radius: 6px !important;
+            padding: 0.55rem 2.2rem 0.55rem 0.75rem !important;
+            box-shadow: none !important;
+            min-height: 42px;
+            background-image: none !important;
+            position: relative;
+        }
+        .ts-wrapper.focus .ts-control,
+        .ts-wrapper.input-active .ts-control {
+            background-color: #1a1d20 !important;
+            color: #ffffff !important;
+            border-color: #00ff88 !important;
+            box-shadow: 0 0 0 0.15rem rgba(0, 255, 136, 0.25) !important;
+            background-image: none !important;
+        }
+        .ts-wrapper .ts-control > input {
+            color: #ffffff !important;
+            caret-color: #00ff88 !important;
+            background: transparent !important;
+        }
+        .ts-wrapper .ts-control > input::placeholder,
+        .ts-wrapper .ts-control .item {
+            color: #ffffff !important;
+        }
+        .ts-wrapper.single .ts-control::after {
+            content: "" !important;
+            position: absolute !important;
+            right: 12px !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+            width: 0 !important;
+            height: 0 !important;
+            border-left: 5px solid transparent !important;
+            border-right: 5px solid transparent !important;
+            border-top: 6px solid #00ff88 !important;
+            pointer-events: none !important;
+        }
+        .ts-wrapper.single.dropdown-active .ts-control::after {
+            border-top: none !important;
+            border-bottom: 6px solid #00ff88 !important;
+        }
+        .ts-wrapper .ts-dropdown {
+            background-color: #1a1d20 !important;
+            color: #ffffff !important;
+            border: 1px solid #495057 !important;
+            border-radius: 6px !important;
+            margin-top: 4px;
+        }
+        .ts-wrapper .ts-dropdown .option {
+            color: #ffffff !important;
+            padding: 0.5rem 0.75rem;
+        }
+        .ts-wrapper .ts-dropdown .option:hover,
+        .ts-wrapper .ts-dropdown .active {
+            background-color: #2c3034 !important;
+            color: #00ff88 !important;
+        }
+    </style>
 </head>
 <body class="bg-dark text-light">
 
@@ -134,7 +205,7 @@ try {
                             <select name="id_socio" id="id_socio" class="form-control-custom" required>
                                 <option value="">-- Seleccione un socio --</option>
                                 <?php foreach ($socios as $socio): ?>
-                                    <option value="<?php echo $socio['id_socio']; ?>">
+                                    <option value="<?php echo (int)$socio['id_socio']; ?>">
                                         <?php echo htmlspecialchars($socio['apellido'] . ', ' . $socio['nombre']); ?>
                                     </option>
                                 <?php endforeach; ?>
@@ -186,4 +257,17 @@ try {
 
     <!-- Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Tom Select JS -->
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+    <script>
+        new TomSelect('#id_socio', {
+            create: false,
+            allowEmptyOption: false,
+            placeholder: 'Escribí apellido o nombre...',
+            sortField: {
+                field: 'text',
+                direction: 'asc'
+            }
+        });
+    </script>
 <?php include 'footer.php'; ?>

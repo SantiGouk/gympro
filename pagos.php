@@ -41,6 +41,17 @@ try {
     <!-- Incluimos la barra de navegación modular -->
     <?php include 'navbar.php'; ?>
 
+<?php if (isset($_GET['estado']) && $_GET['estado'] === 'ok'): ?>
+    <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+        <strong>¡Cobro registrado con éxito!</strong> El pago ya quedó guardado en el sistema.
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+<?php elseif (isset($_GET['estado']) && $_GET['estado'] === 'eliminado'): ?>
+    <div class="alert alert-warning alert-dismissible fade show mt-3" role="alert">
+        <strong>¡Pago eliminado!</strong> El registro se quitó del historial.
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+<?php endif; ?>
     
     <style>
         :root {
@@ -208,6 +219,7 @@ try {
                     <th>Fecha Pago</th>
                     <th>Vencimiento</th>
                     <th>Estado Cuota</th>
+                    <th>Acciones</th>
                 </tr>
             </thead>
             <tbody>
@@ -228,16 +240,21 @@ try {
                                     <span class="badge badge-vencido">Vencido</span>
                                 <?php endif; ?>
                             </td>
+                            <td>
+                                <form action="eliminar_pago.php" method="POST" style="display:inline;" onsubmit="return confirm('¿Seguro que querés eliminar el pago #<?php echo (int)$pago['id_pago']; ?>?');">
+                                    <input type="hidden" name="id_pago" value="<?php echo (int)$pago['id_pago']; ?>">
+                                    <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                                </form>
+                            </td>
                         </tr>
                     <?php endforeach; ?>
                 <?php else: ?>
                     <tr>
-                        <td colspan="8" class="sin-datos">No hay cobros registrados todavía.</td>
+                        <td colspan="9" class="sin-datos">No hay cobros registrados todavía.</td>
                     </tr>
                 <?php endif; ?>
             </tbody>
         </table>
     </div>
-</div>
 
 <?php include 'footer.php'; ?>

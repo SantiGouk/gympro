@@ -16,8 +16,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute([$id_socio, $id_plan, $monto, $fecha_pago, $fecha_vencimiento]);
 
         // Redirigimos al historial de pagos (que crearemos en el proximo paso)
-        header('Location: pagos.php');
-        exit;
+       header('Location: pagos.php?estado=ok');
+exit;
 
     } catch (PDOException $e) {
         die("Error al registrar el pago: " . $e->getMessage());
